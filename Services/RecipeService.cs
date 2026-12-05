@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
 using RecipeFinder.Models;
 namespace RecipeFinder.Services
@@ -18,51 +19,59 @@ namespace RecipeFinder.Services
         {
             string dish, category, country, instruction;
             List<string> ingredients = [], measures = [];
-
-            HttpResponseMessage response = await _httpClient.GetAsync($"{url}{dishName}");
-            if (response.IsSuccessStatusCode)
+            try
             {
-                
-                string jsonString = await response.Content.ReadAsStringAsync();
-                var jsonObject = JsonNode.Parse(jsonString);
-                
-                if(jsonObject?["meals"]?[0] == null)
+                HttpResponseMessage response = await _httpClient.GetAsync($"{url}{dishName}");
+
+                if (response.IsSuccessStatusCode)
                 {
+                
+                    string jsonString = await response.Content.ReadAsStringAsync();
+                    var jsonObject = JsonNode.Parse(jsonString);
+                    
+                    if(jsonObject?["meals"]?[0] == null)
+                    {
+                        return null;
+                    }
+
+                    dish = (jsonObject["meals"]?[0]?["strMeal"] ?? "").ToString();
+                    category = (jsonObject["meals"]?[0]?["strCategory"] ?? "").ToString();
+                    country = (jsonObject["meals"]?[0]?["strCountry"] ?? "").ToString();
+                    instruction = (jsonObject["meals"]?[0]?["strInstructions"] ?? "").ToString();
+
+                    for(int i = 1; i <= MaxIngredients; i++)
+                    {
+                        if(jsonObject["meals"]?[0]?[$"strIngredient{i}"] == null)
+                            break;
+                        if((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString() == "")
+                            break;
+
+                        ingredients.Add((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString());
+                    }
+
+                    for(int i = 1; i <= MaxIngredients; i++)
+                    {
+                        if(string.IsNullOrEmpty(jsonObject["meals"]?[0]?[$"strMeasure{i}"]?.ToString()))
+                            break;
+
+                        measures.Add((jsonObject["meals"]?[0]?[$"strMeasure{i}"] ?? "").ToString());
+                    }
+
+                    Recipe recipe = new Recipe(dish, category, country, instruction, ingredients, measures);
+
+                    return recipe;
+                
+                }
+                else
+                {
+                    Console.WriteLine("Error in get data!");
                     return null;
                 }
-
-                dish = (jsonObject["meals"]?[0]?["strMeal"] ?? "").ToString();
-                category = (jsonObject["meals"]?[0]?["strCategory"] ?? "").ToString();
-                country = (jsonObject["meals"]?[0]?["strCountry"] ?? "").ToString();
-                instruction = (jsonObject["meals"]?[0]?["strInstructions"] ?? "").ToString();
-
-                for(int i = 1; i <= MaxIngredients; i++)
-                {
-                    if(jsonObject["meals"]?[0]?[$"strIngredient{i}"] == null)
-                        break;
-                    if((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString() == "")
-                        break;
-
-                    ingredients.Add((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString());
-                }
-
-                for(int i = 1; i <= MaxIngredients; i++)
-                {
-                    if(string.IsNullOrEmpty(jsonObject["meals"]?[0]?[$"strMeasure{i}"]?.ToString()))
-                        break;
-
-                    measures.Add((jsonObject["meals"]?[0]?[$"strMeasure{i}"] ?? "").ToString());
-                }
-
-                Recipe recipe = new Recipe(dish, category, country, instruction, ingredients, measures);
-
-                return recipe;
-                
             }
-            else
+            catch (Exception exception)
             {
-                Console.WriteLine("Error in get data!");
-                return null;
+                Console.WriteLine($"Error: {exception.Message}");
+                throw;
             }
         }
     }

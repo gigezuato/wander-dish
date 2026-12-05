@@ -17,13 +17,20 @@ while (true)
     }
     
     Console.WriteLine("Searching...");
-    
-    var recipe = await service.GetRecipe(dishName);
-    if(recipe == null)
-        Console.WriteLine("Recipe not found!");
-    else
-        RecipeView.ShowRecipe(recipe);
-    
+
+    try
+    {
+        var recipe = await service.GetRecipe(dishName);
+        if(recipe == null)
+            Console.WriteLine("Recipe not found!");
+        else
+            RecipeView.ShowRecipe(recipe);
+    }
+    catch (Exception exception)
+    {
+        Console.WriteLine($"Error: {exception.Message}");
+    }
+
     Console.WriteLine("");
     Console.WriteLine("Search for more recipes? [y/n]");
     string response = Console.ReadLine() ?? "";
