@@ -7,6 +7,7 @@ namespace RecipeFinder.Services
     {
         private readonly string url = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
         private readonly HttpClient _httpClient;
+        private readonly int MaxIngredients = 20;
 
         public RecipeService()
         {
@@ -15,40 +16,45 @@ namespace RecipeFinder.Services
 
         public async Task<Recipe?> GetRecipe(string dishName)
         {
+            string dish, category, country, instruction;
+            List<string> ingredients = [], measures = [];
+
             HttpResponseMessage response = await _httpClient.GetAsync($"{url}{dishName}");
             if (response.IsSuccessStatusCode)
             {
-                Recipe recipe = new Recipe();
-                string jsonString = await response.Content.ReadAsStringAsync();
-                var jsonObject = JsonObject.Parse(jsonString);
                 
-                if(jsonObject["meals"][0] == null)
+                string jsonString = await response.Content.ReadAsStringAsync();
+                var jsonObject = JsonNode.Parse(jsonString);
+                
+                if(jsonObject?["meals"]?[0] == null)
                 {
                     return null;
                 }
 
-                recipe.dish = jsonObject["meals"][0]["strMeal"]?.ToString();
-                recipe.category = jsonObject["meals"][0]["strCategory"]?.ToString();
-                recipe.country = jsonObject["meals"][0]["strCountry"]?.ToString();
-                recipe.instruction = jsonObject["meals"][0]["strInstructions"]?.ToString();
+                dish = (jsonObject["meals"]?[0]?["strMeal"] ?? "").ToString();
+                category = (jsonObject["meals"]?[0]?["strCategory"] ?? "").ToString();
+                country = (jsonObject["meals"]?[0]?["strCountry"] ?? "").ToString();
+                instruction = (jsonObject["meals"]?[0]?["strInstructions"] ?? "").ToString();
 
-                for(int i = 1; i <=20; i++)
+                for(int i = 1; i <= MaxIngredients; i++)
                 {
-                    if(jsonObject["meals"][0][$"strIngredient{i}"] == null)
+                    if(jsonObject["meals"]?[0]?[$"strIngredient{i}"] == null)
                         break;
-                    if(jsonObject["meals"][0][$"strIngredient{i}"].ToString() == "")
+                    if((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString() == "")
                         break;
 
-                    recipe.ingredients.Add(jsonObject["meals"][0][$"strIngredient{i}"].ToString());
+                    ingredients.Add((jsonObject["meals"]?[0]?[$"strIngredient{i}"] ?? "").ToString());
                 }
 
-                for(int i = 1; i <=20; i++)
+                for(int i = 1; i <= MaxIngredients; i++)
                 {
-                    if(string.IsNullOrEmpty(jsonObject["meals"][0][$"strMeasure{i}"]?.ToString()))
+                    if(string.IsNullOrEmpty(jsonObject["meals"]?[0]?[$"strMeasure{i}"]?.ToString()))
                         break;
 
-                    recipe.measures.Add(jsonObject["meals"][0][$"strMeasure{i}"]?.ToString());
+                    measures.Add((jsonObject["meals"]?[0]?[$"strMeasure{i}"] ?? "").ToString());
                 }
+
+                Recipe recipe = new Recipe(dish, category, country, instruction, ingredients, measures);
 
                 return recipe;
                 

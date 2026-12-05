@@ -4,31 +4,21 @@ namespace RecipeFinder.Models
 {
     public class Recipe
     {
-        public string dish {get; set;}
-        public string category {get;set;}
-        public string country {get; set;}
-        public string instruction {get;set;}
-        public List<string> ingredients {get; set;} = new List<string>();
-        public List<string> measures {get;set;} = new List<string>();
+        public string? Dish  {get; }
+        public string? Category {get; }
+        public string? Country {get; }
+        public string? Instruction {get; }
+        public List<string> Ingredients {get; } = [];
+        public List<string> Measures {get; } = [];
 
-        public static void ShowRecipe(Recipe recipe)
+        public Recipe(string dish, string category, string country, string instruction, List<string> ingredients, List<string> measures)
         {
-            Console.WriteLine("--------------------------------------------------");
-            Console.WriteLine($"Meal: {recipe.dish}");
-            Console.WriteLine($"Category: {recipe.category}");
-            Console.WriteLine($"Country: {recipe.country}");
-            for(int i = 0; i < recipe.ingredients.Count; i++)
-                {
-                    if(string.IsNullOrEmpty(recipe.ingredients[i]))
-                        continue;
-                    if(string.IsNullOrEmpty(recipe.measures[i]))
-                        Console.WriteLine($"- {recipe.ingredients[i]}");
-                    else
-                        Console.WriteLine($"- {recipe.measures[i]} of {recipe.ingredients[i]}");
-                }
-            Console.WriteLine($"Instructions: {recipe.instruction}");
-            Console.WriteLine("--------------------------------------------------");
+            Dish = dish;
+            Category = category;
+            Country = country;
+            Instruction = instruction;
+            Ingredients = ingredients;
+            Measures = measures;
         }
-
     }
 }

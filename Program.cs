@@ -1,9 +1,10 @@
 ﻿using RecipeFinder.Models;
 using RecipeFinder.Services;
+using RecipeFinder.Views;
 
 Console.WriteLine("========== RECIPE FINDER ==========");
 string dishName;
-RecipeService service = new RecipeService();
+RecipeService service = new();
 while (true)
 {
     Console.WriteLine("Enter a dish name: ");
@@ -17,11 +18,11 @@ while (true)
     
     Console.WriteLine("Searching...");
     
-    var result = await service.GetRecipe(dishName);
-    if(result == null)
+    var recipe = await service.GetRecipe(dishName);
+    if(recipe == null)
         Console.WriteLine("Recipe not found!");
     else
-        Recipe.ShowRecipe(result);
+        RecipeView.ShowRecipe(recipe);
     
     Console.WriteLine("");
     Console.WriteLine("Search for more recipes? [y/n]");
