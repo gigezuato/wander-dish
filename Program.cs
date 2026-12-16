@@ -1,46 +1,32 @@
 ﻿using RecipeFinder.Services;
-using RecipeFinder.Views;
 
-RecipeService service = new();
-MenuView menu = new();
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<RecipeService>();
 
-while (true)
+var app = builder.Build();
+
+app.UseHttpsRedirection();
+
+app.MapGet("/recipes", async (string? d, RecipeService service) =>
 {
-    int option = menu.ShowMenu();
-    switch (option)
+    try
     {
-        case 1:
-            while (true)
-            {
-                string dishName = menu.ShowSearchDishByName();
-                Console.WriteLine("Searching...");
-                Console.WriteLine("");
-                try
-                {
-                    var recipe = await service.GetRecipe(dishName);
-                    if(recipe == null)
-                        Console.WriteLine("Recipe not found!");
-                    else
-                        RecipeView.ShowRecipe(recipe);
-                }
-                catch (Exception exception)
-                {
-                    Console.WriteLine($"Error: {exception.Message}");
-                }
+        if(string.IsNullOrWhiteSpace(d))
+        return Results.BadRequest("Invalid dish name!");
 
-                Console.WriteLine("Search for more recipes? [y/n]");
-                string response = Console.ReadLine() ?? "";
-                if (response.Trim().Equals("n", StringComparison.OrdinalIgnoreCase))
-                {
-                    Console.WriteLine("===================================");
-                    break;
-                }
-            }
-            
-            break;
-        case 0:
-            Console.WriteLine("Exiting...");
-            return;
+        var recipe = await service.GetRecipe(d);
+
+        if(recipe == null)
+            return Results.NotFound("Recipe not found!");
+        
+        return Results.Ok(recipe);
     }
-}
+    catch (Exception exception)
+    {
+        Console.WriteLine($"Error: {exception}");
+        return Results.Problem("Error!");
+    }
+    
+});
 
+app.Run();
