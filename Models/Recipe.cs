@@ -1,6 +1,6 @@
 using Microsoft.VisualBasic;
 
-namespace RecipeFinder.Models
+namespace WanderDish.Models
 {
     public class Recipe
     {

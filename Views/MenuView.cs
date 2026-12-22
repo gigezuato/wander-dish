@@ -1,6 +1,6 @@
-using RecipeFinder.Services;
+using WanderDish.Services;
 
-namespace RecipeFinder.Views
+namespace WanderDish.Views
 {
     public class MenuView
     {

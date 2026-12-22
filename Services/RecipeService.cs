@@ -1,8 +1,8 @@
 using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
-using RecipeFinder.Models;
-namespace RecipeFinder.Services
+using WanderDish.Models;
+namespace WanderDish.Services
 {
     public class RecipeService
     {

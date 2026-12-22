@@ -1,6 +1,6 @@
-using RecipeFinder.Models;
+using WanderDish.Models;
 
-namespace RecipeFinder.Views
+namespace WanderDish.Views
 {
     public static class RecipeView
     {
