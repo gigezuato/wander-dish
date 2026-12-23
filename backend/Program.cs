@@ -1,9 +1,18 @@
 ﻿using WanderDish.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddCors(options =>
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins("http://localhost:5173").WithMethods("GET");
+    })
+);
+
 builder.Services.AddScoped<RecipeService>();
 
 var app = builder.Build();
+
+app.UseCors("AllowFrontend");
 
 app.UseHttpsRedirection();
 
