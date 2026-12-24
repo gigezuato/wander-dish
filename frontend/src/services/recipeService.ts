@@ -1,4 +1,4 @@
-import type { Recipe, SearchRecipeResult } from "../models";
+import type { SearchRecipeResult } from "../models";
 
 const url = "http://localhost:5000/recipes?d=";
 
@@ -15,7 +15,7 @@ export async function searchRecipe(dishName: string): Promise<SearchRecipeResult
 				result.error = "Recipe not found!";
 			}
 			else{
-				result.error = "Error in get data!";
+				result.error = "Failed to fetch recipe!";
 			}
 			result.recipe = null;
 			return result;

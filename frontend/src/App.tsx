@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Recipe } from "./models";
 import { searchRecipe } from "./services/recipeService";
+import RecipeCard from "./components/RecipeCard";
 
 function App() {
     const [dishName, setDishName] = useState<string>("");
@@ -10,10 +11,18 @@ function App() {
 
     async function handleSearch(event: React.SubmitEvent<HTMLFormElement>){
         event.preventDefault();
+
+        const cleanedName = dishName.trim();
+        if (!cleanedName) {
+            setError("Please enter a dish name.");
+            setRecipe(null);
+            return;
+        }
+
         setLoading(true);
         setError(null);
         try{
-            const result = await searchRecipe(dishName);
+            const result = await searchRecipe(cleanedName);
             setRecipe(result.recipe);
             setError(result.error);
 
@@ -26,46 +35,16 @@ function App() {
     return(
             <main>
                 <header>
-                    <h1>
-                        WanderDish
-                    </h1>
+                    <h1>WanderDish</h1>
                 </header>
                 <form onSubmit={handleSearch}>
-                        <label>
-                            Enter a dish name:
-                        </label>
-                        <input 
-                            value={dishName}
-                            onChange={(e) => setDishName(e.target.value)}
-                        />
-                        <button disabled={loading} type="submit">
-                            Search
-                        </button>
+                        <label htmlFor="dishName">Enter a dish name: </label>
+                        <input id="dishName" required value={dishName} onChange={(e) => setDishName(e.target.value)}/>
+                        <button disabled={loading} type="submit">Search </button>
                         {loading && <p>Loading...</p>}
                         {error && <p>{error}</p>}
                     </form>
-                    {recipe && <article>
-                            <h2>Dish: {recipe.dish}</h2>
-                            <p>Category: {recipe.category}</p>
-                            <section>
-                                <h3>Ingredients</h3>
-                                <ul>
-                                    {recipe.ingredients.map((ingredient, index) => {
-                                        const measure = recipe.measures?.[index]?.trim() ?? "";
-
-                                        return (
-                                            <li key={index}>
-                                            {measure ? `${measure} of ${ingredient}` : ingredient}
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                            </section>
-                            <section>
-                                <h3>Instructions</h3>
-                                <p>{recipe.instruction}</p>
-                            </section>
-                        </article>}
+                    {recipe &&<RecipeCard recipe={recipe} />}
             </main>
         )
 }
