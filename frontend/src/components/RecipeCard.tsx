@@ -6,13 +6,13 @@ export interface RecipeCardProps{
 
 export default function RecipeCard({recipe} : RecipeCardProps){
     return(
-            <article>
-                <h2>Dish: {recipe.dish}</h2>
-                <p>Category: {recipe.category}</p>
-                <p>Country: {recipe.country}</p>
+            <article className="recipe-card">
+                <h2 className="recipe-name">{recipe.dish}</h2>
+                <p className="recipe-info">Category: {recipe.category}</p>
+                <p className="recipe-info">Country: {recipe.country}</p>
                 <section>
                 <h3>Ingredients</h3>
-                <ul>
+                <ul className="ingredients">
                     {recipe.ingredients.map((ingredient, index) => {
                         const measure = recipe.measures?.[index]?.trim() ?? "";
 
@@ -23,9 +23,19 @@ export default function RecipeCard({recipe} : RecipeCardProps){
                         );
                     })}
                 </ul>
-            </section><section>
+            </section>
+            <section>
                     <h3>Instructions</h3>
-                    <p>{recipe.instruction}</p>
+                    <ol className="instructions">
+                        {(recipe.instruction ?? "").split(/\r?\n+/).map(instruction => instruction.trim()).filter(instruction => instruction !== "" && !(/^(step\s+)?\d+$/i.test(instruction))).map((instruction, index) => {
+
+                        return (
+                            <li key={index}>
+                                {instruction}
+                            </li>
+                        );
+                    })}
+                    </ol>
             </section>
         </article>              
     )

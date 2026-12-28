@@ -35,16 +35,19 @@ function App() {
     return(
             <main>
                 <header>
-                    <h1>WanderDish</h1>
-                </header>
-                <form onSubmit={handleSearch}>
+                        <h1 id="title">WanderDish</h1>
+                        <p id="subtitle">Discover flavors around the world</p>
+                    </header>
+                    <form onSubmit={handleSearch}>
                         <label htmlFor="dishName">Enter a dish name: </label>
-                        <input id="dishName" required value={dishName} onChange={(e) => setDishName(e.target.value)}/>
-                        <button disabled={loading} type="submit">Search </button>
-                        {loading && <p>Loading...</p>}
-                        {error && <p>{error}</p>}
-                    </form>
-                    {recipe &&<RecipeCard recipe={recipe} />}
+                            <div className="search-row">
+                                <input id="dishName" required value={dishName} onChange={(e) => setDishName(e.target.value)}/>
+                                <button className="search-button" disabled={loading} type="submit">Search </button>
+                            </div>
+                            {loading && <p className="status-message">Loading...</p>}
+                            {error && <p>{error}</p>}
+                        </form>
+                        {recipe &&<RecipeCard recipe={recipe}/>}    
             </main>
         )
 }
