@@ -68,6 +68,8 @@ input{
     font-weight: 600;
     color: var(--color-primary);
     text-align: center;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 .ingredients{
@@ -99,7 +101,7 @@ input{
 
 form label {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
 }
 
 form input{
@@ -121,4 +123,29 @@ header p {
 ol li {
     line-height: 1.6;
     margin-bottom: 16px;
+}
+
+li::marker {
+    color: var(--color-accent);
+}
+
+.location-icon{
+    color: var(--color-accent);
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.recipe-meta{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap:6px;
+}
+
+.recipe-card section{
+    border-top: 1px solid #E5D3C8;
+    padding-top: 10px;
+    margin-top: 24px;
 }

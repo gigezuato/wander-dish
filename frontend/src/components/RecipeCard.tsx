@@ -1,4 +1,5 @@
 import type {Recipe} from "../models";
+import { MapPin } from "lucide-react";
 
 export interface RecipeCardProps{
 	recipe: Recipe;
@@ -8,8 +9,12 @@ export default function RecipeCard({recipe} : RecipeCardProps){
     return(
             <article className="recipe-card">
                 <h2 className="recipe-name">{recipe.dish}</h2>
-                <p className="recipe-info">Category: {recipe.category}</p>
-                <p className="recipe-info">Country: {recipe.country}</p>
+                {(recipe.country || recipe.category) && (<div className="recipe-meta">
+                    {recipe.country && <MapPin className="location-icon" aria-hidden="true" />}
+                    {recipe.country && <span className="recipe-info">{recipe.country}</span>}
+                    {recipe.country && recipe.category && <span className="recipe-info">·</span>}
+                    {recipe.category && <span className="recipe-info">{recipe.category}</span>}
+                </div>)}
                 <section>
                 <h3>Ingredients</h3>
                 <ul className="ingredients">
