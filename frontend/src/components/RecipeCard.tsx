@@ -1,11 +1,14 @@
 import type {Recipe} from "../models";
 import { MapPin } from "lucide-react";
+import { getYoutubeEmbedUrl } from "../utils/youtubeUtils";
 
 export interface RecipeCardProps{
 	recipe: Recipe;
 }
 
 export default function RecipeCard({recipe} : RecipeCardProps){
+    const embedUrl = getYoutubeEmbedUrl(recipe.youtubeUrl);
+
     return(
             <article className="recipe-card">
                 {(recipe.imageUrl && recipe.dish) && <img src={recipe.imageUrl} alt={recipe.dish} className="recipe-image" />}
@@ -43,6 +46,11 @@ export default function RecipeCard({recipe} : RecipeCardProps){
                     })}
                     </ol>
             </section>
+            {embedUrl && (
+                <section>
+                    <h3>Tutorial video</h3>
+                    <iframe src={embedUrl} title="Video tutorial" className="video-player" loading="lazy" allowFullScreen/>
+                </section>)}    
         </article>              
     )
 }
