@@ -1,7 +1,7 @@
 main{
-    max-width: 720px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 32px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -68,7 +68,7 @@ input{
 
 .recipe-name{
     font-family: var(--font-heading);
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 600;
     color: var(--color-primary);
     text-align: center;
@@ -77,12 +77,12 @@ input{
 }
 
 .ingredients{
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 400;
 }
 
 .instructions{
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 400;
 }
 
@@ -92,13 +92,13 @@ input{
 }
 
 .recipe-info{
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 400;
 }
 
 .recipe-card{
     background-color: var(--color-surface);
-    padding: 24px;
+    padding: 32px;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
@@ -114,7 +114,7 @@ form input{
 }
 
 h3{
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
     color: var(--color-primary);
 }
@@ -152,4 +152,37 @@ li::marker {
     border-top: 1px solid #E5D3C8;
     padding-top: 10px;
     margin-top: 24px;
+}
+
+@media (max-width: 480px){
+    #title{
+        font-size: 36px;
+        font-weight: 700
+    }
+    #subtitle{
+        font-size: 14px;
+    }
+    main{
+        padding: 16px;
+        gap: 20px;
+    }
+    .recipe-card{
+        padding: 16px;
+    }
+    .recipe-name{
+        font-size: 24px;
+    }
+    h3{
+        font-size: 18px;
+    }
+    .ingredients{
+        font-size: 16px;
+    }
+    .instructions{
+        font-size: 16px;
+    }
+
+    ol, ul{
+        padding-left: 20px;
+    }
 }
