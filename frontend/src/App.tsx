@@ -35,7 +35,7 @@ function App() {
     return(
             <main>
                 <header>
-                        <h1 id="title">WanderDish</h1>
+                        <h1 id="title">Wander<span className="title-accent">Dish</span></h1>
                         <p id="subtitle">Discover flavors around the world</p>
                     </header>
                     <form onSubmit={handleSearch}>

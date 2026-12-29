@@ -45,6 +45,10 @@ input{
     font-weight: 700;
 }
 
+.title-accent{
+    color: var(--color-accent);
+}
+
 #subtitle{
     font-size: 18px;
     font-weight: 400;
