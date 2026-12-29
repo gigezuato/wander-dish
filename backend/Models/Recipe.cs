@@ -8,10 +8,12 @@ namespace WanderDish.Models
         public string? Category {get; }
         public string? Country {get; }
         public string? Instruction {get; }
+        public string? ImageUrl {get; }
+        public string? YoutubeUrl {get; }
         public List<string> Ingredients {get; } = [];
         public List<string> Measures {get; } = [];
 
-        public Recipe(string dish, string category, string country, string instruction, List<string> ingredients, List<string> measures)
+        public Recipe(string dish, string category, string country, string instruction, string imageUrl, string youtubeUrl, List<string> ingredients, List<string> measures)
         {
             Dish = dish;
             Category = category;
@@ -19,6 +21,8 @@ namespace WanderDish.Models
             Instruction = instruction;
             Ingredients = ingredients;
             Measures = measures;
+            ImageUrl = imageUrl;
+            YoutubeUrl = youtubeUrl;
         }
     }
 }

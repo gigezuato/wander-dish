@@ -17,7 +17,7 @@ namespace WanderDish.Services
 
         public async Task<Recipe?> GetRecipe(string dishName)
         {
-            string dish, category, country, instruction;
+            string dish, category, country, instruction, imageUrl, youtubeUrl;
             List<string> ingredients = [], measures = [];
             try
             {
@@ -38,6 +38,8 @@ namespace WanderDish.Services
                     category = (jsonObject["meals"]?[0]?["strCategory"] ?? "").ToString();
                     country = (jsonObject["meals"]?[0]?["strCountry"] ?? "").ToString();
                     instruction = (jsonObject["meals"]?[0]?["strInstructions"] ?? "").ToString();
+                    imageUrl = (jsonObject["meals"]?[0]?["strMealThumb"] ?? "").ToString();
+                    youtubeUrl = (jsonObject["meals"]?[0]?["strYoutube"] ?? "").ToString();
 
                     for(int i = 1; i <= MaxIngredients; i++)
                     {
@@ -57,7 +59,7 @@ namespace WanderDish.Services
                         measures.Add((jsonObject["meals"]?[0]?[$"strMeasure{i}"] ?? "").ToString());
                     }
 
-                    Recipe recipe = new Recipe(dish, category, country, instruction, ingredients, measures);
+                    Recipe recipe = new Recipe(dish, category, country, instruction, imageUrl, youtubeUrl,ingredients, measures);
 
                     return recipe;
                 
