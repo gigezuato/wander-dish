@@ -3,6 +3,8 @@ export interface Recipe {
 	category?: string | null;
 	country?: string | null;
 	instruction?: string | null;
+	imageUrl?: string | null;
+	youtubeUrl?: string | null;
 	ingredients: string [];
 	measures: string [];
 }

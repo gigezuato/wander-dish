@@ -8,6 +8,7 @@ export interface RecipeCardProps{
 export default function RecipeCard({recipe} : RecipeCardProps){
     return(
             <article className="recipe-card">
+                {(recipe.imageUrl && recipe.dish) && <img src={recipe.imageUrl} alt={recipe.dish} className="recipe-image" />}
                 <h2 className="recipe-name">{recipe.dish}</h2>
                 {(recipe.country || recipe.category) && (<div className="recipe-meta">
                     {recipe.country && <MapPin className="location-icon" aria-hidden="true" />}

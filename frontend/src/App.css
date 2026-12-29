@@ -91,6 +91,15 @@ input{
     font-weight: 500;
 }
 
+.recipe-image{
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+}
+
 .recipe-info{
     font-size: 18px;
     font-weight: 400;
